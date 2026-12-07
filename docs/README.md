@@ -52,13 +52,13 @@ These are gaps to resolve with stakeholders during modernization, not rules to i
 
 There are no declared COBOL file dependencies (`SELECT`/`FD`) in these three files. The balance is held in memory and initialized when the program storage is initialized; it is not saved to disk or a database by this code. A restart therefore does not restore prior credits or debits.
 
-## Node.js modernization considerations
+## Node.js implementation
 
-- Preserve the menu and balance behavior only if it is still the desired product behavior; confirm the missing student, fee, cafeteria, and purchase requirements before designing those features.
-- Decide on a durable storage model before replacing the in-memory balance. If balances become student-specific, define account identity and persistence explicitly.
-- Represent money in integer minor units (for example, cents) or with a suitable decimal type rather than JavaScript binary floating-point arithmetic.
-- Add explicit input validation and define how invalid, zero, negative, and out-of-range amounts should be handled; the COBOL code does not establish those policies.
-- If account updates can be concurrent, make debit validation and balance update atomic so two debits cannot both spend the same available funds.
+- [`src/accounting/index.js`](../src/accounting/index.js) provides the console menu and input/output flow. Run it with `npm start`; use the **Run Node.js Accounting App** configuration in [`.vscode/launch.json`](../.vscode/launch.json) to launch it in VS Code.
+- [`src/accounting/operations.js`](../src/accounting/operations.js) implements view, credit, and debit operations. [`src/accounting/data.js`](../src/accounting/data.js) holds the single in-memory balance and enforces the COBOL numeric field's range.
+- Money is represented as integer cents to avoid floating-point rounding. Valid zero-value operations remain allowed. Invalid amount input is reported explicitly, and a credit that would exceed 999999.99 is rejected to protect the fixed-width balance range.
+- Balance storage remains in memory and resets when the process exits, matching the COBOL application's lifecycle. Student-specific accounts, fees, cafeteria accounts, and school purchases remain future requirements; they are not inferred from generic credit/debit operations.
+- Run `npm test` for unit and console-flow tests. No external npm dependencies are required.
 
 ## Proposed school accounting data flow
 

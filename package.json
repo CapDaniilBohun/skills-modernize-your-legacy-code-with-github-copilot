@@ -1,0 +1,14 @@
+{
+  "name": "legacy-school-accounting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js conversion of the COBOL account management application",
+  "main": "src/accounting/index.js",
+  "scripts": {
+    "start": "node src/accounting/index.js",
+    "test": "node --test test/accounting.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
